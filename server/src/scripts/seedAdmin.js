@@ -1,0 +1,13 @@
+import "dotenv/config";
+import bcrypt from "bcryptjs";
+import { connectDB } from "../config/db.js";
+import User from "../models/User.js";
+const email = String(process.env.ADMIN_EMAIL || "").trim().toLowerCase();
+const password = String(process.env.ADMIN_PASSWORD || "");
+const name = String(process.env.ADMIN_NAME || "C.Campus Administrator").trim();
+if (!email || password.length < 12) throw new Error("Set ADMIN_EMAIL and ADMIN_PASSWORD (at least 12 characters) in server/.env before running npm run seed:admin.");
+await connectDB();
+const passwordHash = await bcrypt.hash(password, 12);
+const user = await User.findOneAndUpdate({ email }, { $set: { name, email, passwordHash, role: "admin", emailVerified: true, isActive: true } }, { new: true, upsert: true, runValidators: true, setDefaultsOnInsert: true });
+console.log(`Admin account ready: ${user.email}. Keep ADMIN_PASSWORD private and do not share your .env file.`);
+process.exit(0);
