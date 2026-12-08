@@ -1,7 +1,12 @@
 node_modules/
-server/node_modules/
+**/node_modules/
+**/dist/
 .env
-server/.env
-uploads/
-dist/
+.env.*
+!.env.example
+**/.venv/
+**/__pycache__/
+*.pyc
+backend/server/uploads/*
+!backend/server/uploads/.gitkeep
 .DS_Store

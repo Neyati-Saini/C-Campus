@@ -1,0 +1,1 @@
+import {Router} from 'express';import {requireAuth} from '../middleware/auth.js';import {saveScore,leaderboard} from '../controllers/gameController.js';const r=Router();r.get('/leaderboard',leaderboard);r.post('/score',requireAuth,saveScore);export default r;

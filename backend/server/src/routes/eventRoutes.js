@@ -1,0 +1,1 @@
+import {Router} from 'express';import {requireAuth} from '../middleware/auth.js';import {listEvents,createEvent,updateEvent,deleteEvent} from '../controllers/eventController.js';const r=Router();r.use(requireAuth);r.get('/',listEvents);r.post('/',createEvent);r.patch('/:id',updateEvent);r.delete('/:id',deleteEvent);export default r;

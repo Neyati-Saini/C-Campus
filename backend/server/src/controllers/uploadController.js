@@ -1,0 +1,6 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import Upload from '../models/Upload.js';
+export async function uploadFile(req,res,next){try{const files=[...(req.files?.files||[]),...(req.files?.file||[])];if(!files.length)return res.status(400).json({message:'Choose at least one file to upload.'});const saved=await Upload.insertMany(files.map(file=>({owner:req.user._id,filename:file.filename,originalName:path.basename(file.originalname),mimeType:file.mimetype,size:file.size,url:`/uploads/${file.filename}`,purpose:['avatar','marketplace','rental','project','opportunity','attachment'].includes(req.body.purpose)?req.body.purpose:'other'})));res.status(201).json({files:saved,message:'Upload complete.'});}catch(e){next(e);}}
+export async function myUploads(req,res,next){try{const files=await Upload.find({owner:req.user._id}).sort({createdAt:-1}).limit(100);res.json({files});}catch(e){next(e);}}
+export async function deleteUpload(req,res,next){try{const file=await Upload.findOneAndDelete({_id:req.params.id,owner:req.user._id});if(!file)return res.status(404).json({message:'File not found'});const dir=path.resolve(process.cwd(),process.env.UPLOAD_DIR||'uploads');await fs.unlink(path.join(dir,file.filename)).catch(()=>{});res.json({message:'File deleted'});}catch(e){next(e);}}

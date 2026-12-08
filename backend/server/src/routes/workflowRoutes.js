@@ -1,0 +1,15 @@
+import { Router } from 'express';
+import { requireAuth } from '../middleware/auth.js';
+import { dashboard, ownerApplications, updateApplication, ownerBookings, updateBooking, skillRequest, mySkillRequests, updateSkillRequest, addGroupMember, sendMessage, conversations, markConversationRead, aiRecommend, aiInfo, projectJoinRequest, projectRequests, updateProjectRequest } from '../controllers/workflowController.js';
+const r=Router();
+r.get('/ai/model-info', aiInfo);
+r.use(requireAuth);
+r.get('/dashboard',dashboard);
+r.get('/applications/received',ownerApplications); r.patch('/applications/:id/status',updateApplication);
+r.get('/bookings/received',ownerBookings); r.patch('/bookings/:id/status',updateBooking);
+r.post('/skills/:id/request',skillRequest);
+r.post('/projects/:id/join',projectJoinRequest);r.get('/projects/requests',projectRequests);r.patch('/projects/requests/:id/status',updateProjectRequest); r.get('/skills/requests',mySkillRequests); r.patch('/skills/requests/:id/status',updateSkillRequest);
+r.post('/expenses/:id/members',addGroupMember);
+r.get('/messages',conversations); r.post('/messages',sendMessage); r.patch('/messages/read/:userId',markConversationRead);
+r.post('/ai/recommend',aiRecommend);
+export default r;

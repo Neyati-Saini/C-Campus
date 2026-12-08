@@ -1,0 +1,11 @@
+import { Router } from 'express';
+import Listing from '../models/Listing.js';
+import User from '../models/User.js';
+import Application from '../models/Application.js';
+import Booking from '../models/Booking.js';
+import { requireAuth } from '../middleware/auth.js';
+const r=Router();
+r.use(requireAuth,(req,res,next)=>{const admins=(process.env.ADMIN_EMAILS||'').split(',').map(x=>x.trim().toLowerCase()).filter(Boolean);if(!admins.includes(req.user.email))return res.status(403).send('Admin access required');next();});
+r.get('/stats',async(_req,res,next)=>{try{const [users,listings,applications,bookings,recent]=await Promise.all([User.countDocuments(),Listing.countDocuments(),Application.countDocuments(),Booking.countDocuments(),Listing.find().sort({createdAt:-1}).limit(10).populate('owner','name').lean()]);res.json({stats:{Students:users,Listings:listings,Applications:applications,Bookings:bookings},recent});}catch(e){next(e);}});
+r.get('/report',async(_req,res,next)=>{try{const [users,listings,applications,bookings,recent]=await Promise.all([User.countDocuments(),Listing.countDocuments(),Application.countDocuments(),Booking.countDocuments(),Listing.find().sort({createdAt:-1}).limit(12).lean()]);res.render('report',{generatedAt:new Date().toLocaleString(),stats:{Students:users,Listings:listings,Applications:applications,Bookings:bookings},listings:recent});}catch(e){next(e);}});
+export default r;

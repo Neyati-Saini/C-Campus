@@ -1,0 +1,18 @@
+{
+  "info": {"name":"C.Campus API","description":"Local test collection. Login/signup set the HttpOnly ccampus_session cookie; keep Postman cookie handling enabled.","schema":"https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "variable":[{"key":"baseUrl","value":"http://localhost:5000"},{"key":"listingId","value":"REPLACE_WITH_LISTING_ID"},{"key":"groupId","value":"REPLACE_WITH_GROUP_ID"}],
+  "item":[
+    {"name":"Health","request":{"method":"GET","url":"{{baseUrl}}/api/health"}},
+    {"name":"Sign up","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"name\":\"Student One\",\"email\":\"student@chitkara.edu.in\",\"password\":\"Campus@123\"}"},"url":"{{baseUrl}}/api/auth/signup"}},
+    {"name":"Verify OTP","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"email\":\"student@chitkara.edu.in\",\"code\":\"123456\"}"},"url":"{{baseUrl}}/api/auth/verify-code"}},
+    {"name":"Login","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"email\":\"student@chitkara.edu.in\",\"password\":\"Campus@123\"}"},"url":"{{baseUrl}}/api/auth/login"}},
+    {"name":"Current user","request":{"method":"GET","url":"{{baseUrl}}/api/auth/me"}},
+    {"name":"Dashboard","request":{"method":"GET","url":"{{baseUrl}}/api/workflows/dashboard"}},
+    {"name":"Browse marketplace","request":{"method":"GET","url":"{{baseUrl}}/api/listings/marketplace?page=1&limit=20"}},
+    {"name":"Create listing","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"type\":\"marketplace\",\"title\":\"Used calculator\",\"desc\":\"Working scientific calculator\",\"category\":\"Electronics\",\"price\":\"₹450\"}"},"url":"{{baseUrl}}/api/listings"}},
+    {"name":"Create expense group","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"name\":\"Hostel groceries\"}"},"url":"{{baseUrl}}/api/expenses"}},
+    {"name":"Upload one file","request":{"method":"POST","body":{"mode":"formdata","formdata":[{"key":"file","type":"file","src":""},{"key":"purpose","value":"marketplace","type":"text"}]},"url":"{{baseUrl}}/api/uploads"}},
+    {"name":"AI model info","request":{"method":"GET","url":"{{baseUrl}}/api/workflows/ai/model-info"}},
+    {"name":"AI recommendations","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"skills\":[\"Python\",\"React\",\"SQL\"]}"},"url":"{{baseUrl}}/api/workflows/ai/recommend"}}
+  ]
+}
